@@ -26,9 +26,35 @@ class DetailScreen extends StatelessWidget {
     }
   }
 
+  Widget _buildFallbackPreview() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: const Color(0x1A38BDF8),
+            shape: BoxShape.circle,
+            border: Border.all(color: const Color(0xFF38BDF8), width: 1.2),
+          ),
+          child: Icon(
+            _getCategoryIcon(item.category),
+            size: 64,
+            color: const Color(0xFF38BDF8),
+          ),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'Preview Part Modifikasi',
+          style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+        ),
+      ],
+    );
+  }
+
   void _showOrderSheet(BuildContext context) {
     final String pesanWa =
-        'Halo BeatModif Store, saya mau tanya part ini:\n'
+        'Halo JooStore, saya mau tanya part ini:\n'
         '• Nama: ${item.name}\n'
         '• Kode: ${item.partNumber}\n'
         '• Harga: ${item.price}\n'
@@ -203,31 +229,19 @@ class DetailScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: const Color(0x1A38BDF8),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: const Color(0xFF38BDF8),
-                          width: 1.2,
-                        ),
-                      ),
-                      child: Icon(
-                        _getCategoryIcon(item.category),
-                        size: 64,
-                        color: const Color(0xFF38BDF8),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Preview Part Modifikasi',
-                      style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
-                    ),
-                  ],
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16.5),
+                  child: item.imagePath.isNotEmpty
+                      ? Image.asset(
+                          item.imagePath,
+                          width: double.infinity,
+                          height: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return _buildFallbackPreview();
+                          },
+                        )
+                      : _buildFallbackPreview(),
                 ),
               ),
               const SizedBox(height: 20),

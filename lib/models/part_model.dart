@@ -4,6 +4,7 @@ class PartModel {
   final String price;
   final int stock;
   final String category;
+  final String imagePath;
 
   PartModel({
     required this.name,
@@ -11,5 +12,6 @@ class PartModel {
     required this.price,
     required this.stock,
     required this.category,
+    required this.imagePath,
   });
 }

@@ -25,6 +25,30 @@ class ProductCard extends StatelessWidget {
     }
   }
 
+  Widget _buildFallbackIcon() {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Icon(
+          _getCategoryIcon(item.category),
+          color: const Color(0xFF38BDF8),
+          size: 38,
+        ),
+        Positioned(
+          bottom: 6,
+          child: Container(
+            width: 36,
+            height: 4,
+            decoration: BoxDecoration(
+              color: const Color(0x6638BDF8),
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool isAvailable = item.stock > 0;
@@ -72,26 +96,19 @@ class ProductCard extends StatelessWidget {
                       width: 1,
                     ),
                   ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Icon(
-                        _getCategoryIcon(item.category),
-                        color: const Color(0xFF38BDF8),
-                        size: 38,
-                      ),
-                      Positioned(
-                        bottom: 6,
-                        child: Container(
-                          width: 36,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: const Color(0x6638BDF8),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                      ),
-                    ],
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(11),
+                    child: item.imagePath.isNotEmpty
+                        ? Image.asset(
+                            item.imagePath,
+                            width: double.infinity,
+                            height: double.infinity,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return _buildFallbackIcon();
+                            },
+                          )
+                        : _buildFallbackIcon(),
                   ),
                 ),
                 const SizedBox(width: 14),
